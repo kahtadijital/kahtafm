@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <title>KAHTA FM 96.7 | Kahta'nın En Güçlü Sesi - Canlı Radyo Dinle</title>
+    <meta name="description" content="Kahta FM 96.7 canlı yayın sayfası. Adıyaman Kahta'nın en sevilen radyosu Kahta FM'i kesintisiz, yüksek ses kalitesiyle hemen canlı dinleyin. Her tarzın en iyisi!">
+    <meta name="keywords" content="kahta fm, kahta fm dinle, kahta radyo, adıyaman radyoları, kahta fm 96.7, canlı radyo dinle, kahta canlı yayın">
+    <meta name="author" content="Kahta FM">
+    <meta name="robots" content="index, follow">
+    
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="KAHTA FM 96.7 | Canlı Radyo Dinle">
+    <meta property="og:description" content="Kahta FM'i kesintisiz, yüksek ses kalitesiyle hemen canlı dinleyin. Her tarzın en iyisi!">
+    <meta property="og:url" content="https://www.kahtafm.com/">
+    <meta property="og:site_name" content="Kahta FM">
+    <meta property="og:image" content="https://www.kahtafm.com/images/logo.jpg"> 
+
+    <meta name="google-site-verification" content="-bLznMO461V9GbN_Vqhr3MKRxp1e-zyy_XjZ-gahAiA" />
+    
+    <link rel="shortcut icon" type="image/png" href="images/favicon.png"/>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+      body, html {
+        height: 100%;
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: url('images/02.jpg') no-repeat center center fixed;
+        background-size: cover;
+        overflow: hidden;
+      }
+      .bg-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.65);
+        backdrop-filter: blur(8px);
+        z-index: 1;
+      }
+      .player-container {
+        position: relative;
+        z-index: 2;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .player-card {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 24px;
+        padding: 40px;
+        width: 100%;
+        max-width: 450px;
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      }
+      .logo-area {
+        width: 120px;
+        height: 120px;
+        background: linear-gradient(135deg, #ff3366, #ff6633);
+        border-radius: 50%;
+        margin: 0 auto 25px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 10px 20px rgba(255, 51, 102, 0.3);
+      }
+      .logo-area i {
+        font-size: 50px;
+        color: white;
+      }
+      h1.station-name {
+        color: #fff;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        margin-bottom: 5px;
+      }
+      .station-slogan {
+        color: #ffaa66;
+        font-size: 16px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 30px;
+      }
+      .play-btn {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: #fff;
+        border: none;
+        color: #222;
+        font-size: 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto 20px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      }
+      .play-btn:hover {
+        transform: scale(1.08);
+        background: #ffaa66;
+        color: #fff;
+      }
+      .status-text {
+        color: #b3b3b3;
+        font-size: 14px;
+      }
+      .footer-link {
+        color: rgba(255,255,255,0.5);
+        text-decoration: none;
+        font-size: 13px;
+        margin-top: 20px;
+        display: inline-block;
+        transition: color 0.3s;
+      }
+      .footer-link:hover { color: #fff; }
+    </style>
+  </head>
+  
+  <body>
+    <div class="bg-overlay"></div>
+  
+    <div class="container player-container">
+        <main class="player-card">
+            
+            <div class="logo-area">
+                <i class="fa-solid fa-radio" aria-hidden="true"></i>
+            </div>
+            
+            <h1 class="station-name">KAHTA FM 96.7</h1>
+            <div class="station-slogan">"Her Tarzın En İyisi."</div>
+            
+            <audio id="canli" preload="none"></audio>
+            
+            <button class="play-btn" id="ctrlBtn" onclick="togglePlay()" aria-label="Radyoyu Oynat">
+                <i class="fa-solid fa-play" id="playIcon"></i>
+            </button>
+            
+            <p class="status-text" id="status">Yayın hazır, dinlemek için oynatın.</p>
+            
+            <a href="https://www.kahtafm.com" class="footer-link">www.kahtafm.com</a>
+        </main>
+    </div>
+
+    <script>
+        const encUrl = "aHR0cHM6Ly95YXlpbi5rYWh0YWZtOTY3LmNvbS50ci84MTAwL3N0cmVhbQ==";
+        const player = document.getElementById('canli');
+        const ctrlBtn = document.getElementById('ctrlBtn');
+        const playIcon = document.getElementById('playIcon');
+        const statusText = document.getElementById('status');
+        
+        window.addEventListener('DOMContentLoaded', () => {
+            const source = document.createElement('source');
+            source.src = atob(encUrl);
+            source.type = "audio/mpeg";
+            player.appendChild(source);
+        });
+
+        function togglePlay() {
+            if (player.paused) {
+                player.play();
+                playIcon.className = "fa-solid fa-pause";
+                statusText.innerText = "Canlı yayın oynatılıyor...";
+                statusText.style.color = "#66ff99";
+            } else {
+                player.pause();
+                playIcon.className = "fa-solid fa-play";
+                statusText.innerText = "Yayın durduruldu.";
+                statusText.style.color = "#b3b3b3";
+            }
+        }
+
+        // Güvenlik Korumaları
+        document.addEventListener('contextmenu', event => event.preventDefault());
+        document.onkeydown = function(e) {
+            if (e.keyCode == 123 || 
+                (e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) || 
+                (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0))) {
+                return false;
+            }
+        };
+    </script>
+  </body>
+</html>
