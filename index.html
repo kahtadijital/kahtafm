@@ -4,15 +4,15 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#151318">
-    
+    <meta name="theme-color" content="#101114">
+
     <title>Kahta FM 96.7 - Canlı Radyo Dinle</title>
     <meta name="description" content="Kahta FM 96.7 canlı yayın sayfası. Adıyaman Kahta'nın en sevilen radyosu Kahta FM'i kesintisiz, yüksek ses kalitesiyle hemen canlı dinleyin. Her tarzın en iyisi!">
     <meta name="keywords" content="kahta fm, kahta fm dinle, kahta radyo, adıyaman radyoları, kahta fm 96.7, canlı radyo dinle, kahta canlı yayın">
     <meta name="author" content="Kahta FM">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://kahtafm.com/">
-    
+
     <!-- Open Graph / WhatsApp / Facebook -->
     <meta property="og:locale" content="tr_TR">
     <meta property="og:type" content="website">
@@ -31,11 +31,11 @@
     <meta name="twitter:image" content="https://kahtafm.com/images/logo.png">
 
     <meta name="google-site-verification" content="-bLznMO461V9GbN_Vqhr3MKRxp1e-zyy_XjZ-gahAiA" />
-    
+
     <link rel="icon" type="image/png" href="images/favicon.png">
     <link rel="apple-touch-icon" href="images/favicon.png">
-    
-    <!-- Google Yapısal Veri (RadioStation Schema) -->
+
+    <!-- Google Yapısal Veri -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -55,8 +55,20 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
+        :root {
+            --background: #101114;
+            --card: #1c1e23;
+            --panel: #121317;
+            --player: #282a30;
+            --border: #37393f;
+            --red: #ff3d5a;
+            --orange: #ff8552;
+            --white: #f5f5f5;
+            --muted: #a0a2aa;
+        }
+
         * {
             box-sizing: border-box;
         }
@@ -67,373 +79,488 @@
             padding: 0;
         }
 
-        /* Yeni koyu gradyan arka plan */
-
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: radial-gradient(
-                ellipse at center,
-                #453139 0%,
-                #30252d 28%,
-                #201b23 52%,
-                #131318 80%
-            );
-            background-color: #131318;
-            background-attachment: fixed;
-            color: #fff;
+            background: var(--background);
+            color: var(--white);
+            font-family: 'Segoe UI', Arial, sans-serif;
             -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
         }
 
-        .bg-overlay {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(
-                ellipse at center,
-                rgba(255, 120, 90, 0.04) 0%,
-                transparent 65%
-            );
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        /* Ana sayfa yerleşimi */
+        /* Sayfa yerleşimi */
 
         .player-container {
-            position: relative;
-            z-index: 2;
+            width: 100%;
+            max-width: none;
             min-height: 100vh;
             min-height: 100dvh;
             display: flex;
-            justify-content: center;
             align-items: center;
+            justify-content: center;
             padding: 24px 16px;
         }
 
-        /* Cam efektli ana kart */
+        /* Ana kart */
 
         .player-card {
-            background: linear-gradient(
-                180deg,
-                rgba(255, 255, 255, 0.075),
-                rgba(255, 255, 255, 0.055)
-            );
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-radius: 24px;
-            padding: 35px 30px;
             width: 100%;
             max-width: 520px;
             min-height: 760px;
-            text-align: center;
-            box-shadow:
-                0 25px 60px rgba(0, 0, 0, 0.25),
-                inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 28px 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.18);
             display: flex;
             flex-direction: column;
-            align-items: center;
             justify-content: center;
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
         }
 
-        /* Radyo logosu */
+        /* Üst bilgi alanı */
 
-        .logo-area {
-            width: 100px;
-            height: 100px;
-            flex-shrink: 0;
-            background: linear-gradient(
-                135deg,
-                #ff3366,
-                #ff6633
-            );
-            border-radius: 50%;
-            margin: 0 auto 20px;
+        .station-header {
             display: flex;
-            justify-content: center;
             align-items: center;
-            box-shadow: 0 10px 25px rgba(255, 51, 102, 0.15);
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
         }
 
-        .logo-area i {
-            font-size: 46px;
-            color: white;
-        }
-
-        /* Radyo adı ve slogan */
-
-        h1.station-name {
-            color: #fff;
-            font-size: 28px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            margin: 0 0 6px;
-        }
-
-        .station-slogan {
-            color: #ffaa66;
-            font-size: 13px;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            margin-bottom: 20px;
-        }
-
-        /* Büyük frekans yazısı */
-
-        .frequency {
-            font-size: clamp(95px, 24vw, 145px);
-            font-weight: 900;
-            line-height: 1.1;
-            letter-spacing: -5px;
-            margin: 0;
-            color: #ff6633;
-            background: linear-gradient(
-                120deg,
-                #ff3366 10%,
-                #ff6655 50%,
-                #ffaa66 100%
-            );
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .frequency-label {
-            color: #ffaa66;
+        .station-type {
+            display: flex;
+            align-items: center;
+            gap: 9px;
             font-size: 12px;
             font-weight: 600;
-            letter-spacing: 4px;
-            margin: 8px 0 0;
+            letter-spacing: 2px;
+            white-space: nowrap;
         }
 
-        /* Dekoratif ses dalgası */
+        /* Yanıp sönen kırmızı nokta */
 
-        .wave-container {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 15px;
-            margin: 18px auto 30px;
-        }
-
-        .wave-line {
-            width: 55px;
-            height: 1px;
-            background: linear-gradient(
-                90deg,
-                #ff3366,
-                #ffaa66
-            );
-        }
-
-        .sound-wave {
-            height: 40px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .sound-wave span {
+        .live-dot {
             display: block;
-            width: 4px;
-            border-radius: 5px;
-            background: linear-gradient(
-                to top,
-                #ff3366,
-                #ffaa66
-            );
-            animation: wave 1.2s ease-in-out infinite;
+            width: 9px;
+            height: 9px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: var(--red);
+            animation: liveBlink 1.6s ease-in-out infinite;
         }
 
-        .sound-wave span:nth-child(1) {
-            height: 10px;
-            animation-delay: 0s;
-        }
-
-        .sound-wave span:nth-child(2) {
-            height: 18px;
-            animation-delay: 0.1s;
-        }
-
-        .sound-wave span:nth-child(3) {
-            height: 28px;
-            animation-delay: 0.2s;
-        }
-
-        .sound-wave span:nth-child(4) {
-            height: 36px;
-            animation-delay: 0.3s;
-        }
-
-        .sound-wave span:nth-child(5) {
-            height: 40px;
-            animation-delay: 0.4s;
-        }
-
-        .sound-wave span:nth-child(6) {
-            height: 36px;
-            animation-delay: 0.3s;
-        }
-
-        .sound-wave span:nth-child(7) {
-            height: 28px;
-            animation-delay: 0.2s;
-        }
-
-        .sound-wave span:nth-child(8) {
-            height: 18px;
-            animation-delay: 0.1s;
-        }
-
-        .sound-wave span:nth-child(9) {
-            height: 10px;
-            animation-delay: 0s;
-        }
-
-        @keyframes wave {
+        @keyframes liveBlink {
             0%, 100% {
-                transform: scaleY(0.65);
+                opacity: 1;
             }
 
             50% {
-                transform: scaleY(1);
+                opacity: 0.18;
             }
         }
 
-        /* Oynatma butonu */
+        .station-location {
+            color: var(--muted);
+            font-size: 12px;
+            letter-spacing: 1.3px;
+            white-space: nowrap;
+        }
+
+        /* Kurumsal KAHTA FM logosu */
+
+        .brand {
+            width: 100%;
+            margin: 26px 0 20px;
+        }
+
+        .station-name {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .brand-logo {
+            display: block;
+            width: 100%;
+            height: auto;
+            overflow: visible;
+        }
+
+        /* Tek satırlı slogan */
+
+        .station-slogan {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            border-left: 4px solid var(--orange);
+            padding: 5px 0 6px 14px;
+            margin: 6px 0 28px;
+            font-size: clamp(17px, 4.8vw, 25px);
+            line-height: 1.4;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+            white-space: nowrap;
+            color: #b6b7bc;
+        }
+
+        .station-slogan strong {
+            font-weight: 800;
+            color: var(--white);
+        }
+
+        /* FM frekans göstergesi */
+
+        .frequency-panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 17px 18px 14px;
+            margin-bottom: 22px;
+        }
+
+        .frequency-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .frequency-label {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 2.5px;
+        }
+
+        .frequency-unit {
+            color: var(--orange);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+        }
+
+        .frequency-value {
+            color: var(--orange);
+            font-size: clamp(62px, 19vw, 88px);
+            font-weight: 750;
+            line-height: 1.15;
+            text-align: center;
+            letter-spacing: -4px;
+            font-variant-numeric: tabular-nums;
+            margin: 7px 0 14px;
+        }
+
+        /* Radyo frekans skalası */
+
+        .frequency-scale {
+            display: block;
+            width: 100%;
+            height: auto;
+            overflow: visible;
+        }
+
+        /* Canlı yayın oynatıcı alanı */
+
+        .playback-panel {
+            background: var(--player);
+            border-radius: 14px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            min-height: 96px;
+        }
 
         .play-btn {
-            width: 90px;
-            height: 90px;
+            width: 64px;
+            height: 64px;
             flex-shrink: 0;
-            border-radius: 50%;
-            background: #fff;
-            border: none;
-            color: #222;
-            font-size: 32px;
             display: flex;
-            justify-content: center;
             align-items: center;
-            margin: 0 auto 24px;
+            justify-content: center;
+            background: var(--red);
+            border: 0;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 27px;
             padding: 0;
             cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            transition:
+                background 0.2s ease,
+                transform 0.2s ease;
             -webkit-tap-highlight-color: transparent;
         }
 
         @media (hover: hover) {
             .play-btn:hover {
-                transform: scale(1.08);
-                background: #ffaa66;
-                color: #222;
+                background: #eb2f4b;
             }
         }
 
         .play-btn:active {
-            transform: scale(0.96);
+            transform: scale(0.95);
         }
 
         .play-btn:focus-visible {
-            outline: 3px solid #ffaa66;
-            outline-offset: 5px;
+            outline: 3px solid var(--orange);
+            outline-offset: 4px;
         }
 
         .play-btn:has(.fa-pause) {
-            background: linear-gradient(
-                135deg,
-                #ff3366,
-                #ff6633
-            );
-            color: #fff;
-            box-shadow: 0 0 30px rgba(255, 51, 102, 0.35);
+            background: #e93250;
         }
 
-        /* Yayın başlığı */
+        .play-btn .fa-play {
+            margin-left: 3px;
+        }
+
+        .playback-info {
+            flex: 1;
+            min-width: 0;
+        }
 
         .player-title {
-            color: #fff;
-            font-size: clamp(21px, 5vw, 27px);
+            font-size: 19px;
             font-weight: 700;
-            margin: 0 0 12px;
+            line-height: 1.4;
+            letter-spacing: -0.4px;
+            color: var(--white);
+            margin: 0 0 4px;
         }
 
         .status-text {
-            color: #b3b3b3;
-            font-size: 14px;
-            line-height: 1.6;
-            min-height: 45px;
-            margin: 0 auto;
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        /* Küçük ses dalgası */
+
+        .sound-wave {
             display: flex;
             align-items: center;
             justify-content: center;
+            gap: 3px;
+            width: 43px;
+            height: 42px;
+            flex-shrink: 0;
         }
 
-        /* Alt bağlantı */
+        .sound-wave span {
+            width: 4px;
+            border-radius: 3px;
+            display: block;
+            background: var(--orange);
+            transform-origin: center;
+        }
+
+        .sound-wave span:nth-child(1) {
+            height: 11px;
+        }
+
+        .sound-wave span:nth-child(2) {
+            height: 21px;
+        }
+
+        .sound-wave span:nth-child(3) {
+            height: 34px;
+        }
+
+        .sound-wave span:nth-child(4) {
+            height: 17px;
+        }
+
+        .sound-wave span:nth-child(5) {
+            height: 27px;
+        }
+
+        .sound-wave span:nth-child(6) {
+            height: 12px;
+        }
+
+        /* Oynatma simgesi duraklatmaya
+           dönüştüğünde dekoratif animasyon */
+
+        .playback-panel:has(.fa-pause) .sound-wave span {
+            animation: soundWave 0.9s ease-in-out infinite alternate;
+        }
+
+        .sound-wave span:nth-child(2) {
+            animation-delay: 0.15s !important;
+        }
+
+        .sound-wave span:nth-child(3) {
+            animation-delay: 0.3s !important;
+        }
+
+        .sound-wave span:nth-child(4) {
+            animation-delay: 0.1s !important;
+        }
+
+        .sound-wave span:nth-child(5) {
+            animation-delay: 0.25s !important;
+        }
+
+        .sound-wave span:nth-child(6) {
+            animation-delay: 0.4s !important;
+        }
+
+        @keyframes soundWave {
+            from {
+                transform: scaleY(0.45);
+            }
+
+            to {
+                transform: scaleY(1);
+            }
+        }
+
+        /* Alt bilgi alanı */
+
+        .station-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            border-top: 1px solid var(--border);
+            padding-top: 18px;
+            margin-top: 27px;
+        }
 
         .footer-link {
-            color: rgba(255, 255, 255, 0.65);
+            color: var(--muted);
             text-decoration: none;
             font-size: 13px;
-            margin: 25px auto 0;
-            display: inline-block;
-            transition: color 0.3s;
+            transition: color 0.2s ease;
         }
 
         .footer-link:hover {
-            color: #fff;
+            color: var(--white);
         }
 
-        /* Mobil görünüm */
+        .footer-frequency {
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: 1.6px;
+            white-space: nowrap;
+        }
+
+        /* Mobil uyumluluk */
 
         @media (max-width: 480px) {
+            .player-container {
+                padding: 16px;
+            }
+
             .player-card {
                 min-height: 690px;
-                padding: 28px 20px;
+                padding: 23px 20px;
+                border-radius: 20px;
             }
 
-            .logo-area {
-                width: 85px;
-                height: 85px;
-                margin-bottom: 16px;
+            .station-type {
+                font-size: 10px;
+                letter-spacing: 1.3px;
+                gap: 7px;
             }
 
-            .logo-area i {
-                font-size: 40px;
+            .station-location {
+                font-size: 10px;
+                letter-spacing: 0.7px;
             }
 
-            h1.station-name {
-                font-size: 25px;
+            .station-header {
+                padding-bottom: 17px;
+            }
+
+            .brand {
+                margin: 24px 0 18px;
             }
 
             .station-slogan {
-                font-size: 11px;
-                letter-spacing: 2px;
+                margin-bottom: 23px;
+                padding-left: 10px;
             }
 
-            .frequency {
-                letter-spacing: -4px;
+            .frequency-panel {
+                padding: 15px 14px 12px;
+                margin-bottom: 18px;
             }
 
-            .frequency-label {
-                font-size: 11px;
-                letter-spacing: 3px;
+            .playback-panel {
+                padding: 12px;
+                gap: 12px;
+                min-height: 82px;
             }
 
             .play-btn {
-                width: 80px;
-                height: 80px;
-                font-size: 30px;
+                width: 53px;
+                height: 53px;
+                font-size: 24px;
+                border-radius: 10px;
+            }
+
+            .player-title {
+                font-size: 16px;
+            }
+
+            .status-text {
+                font-size: 12px;
+            }
+
+            .sound-wave {
+                width: 32px;
+                gap: 2px;
+            }
+
+            .sound-wave span {
+                width: 3px;
+            }
+
+            .station-footer {
+                margin-top: 23px;
+                padding-top: 15px;
             }
         }
 
+        @media (max-width: 350px) {
+            .player-container {
+                padding: 10px;
+            }
+
+            .player-card {
+                padding: 20px 16px;
+                min-height: auto;
+            }
+
+            .station-type,
+            .station-location {
+                font-size: 9px;
+            }
+
+            .station-slogan {
+                font-size: 16px;
+            }
+
+            .playback-panel {
+                gap: 9px;
+            }
+
+            .player-title {
+                font-size: 14px;
+            }
+
+            .sound-wave {
+                width: 25px;
+            }
+        }
+
+        /* Hareket hassasiyeti */
+
         @media (prefers-reduced-motion: reduce) {
+            .live-dot,
             .sound-wave span {
-                animation: none;
+                animation: none !important;
             }
 
             .play-btn,
@@ -443,66 +570,234 @@
         }
     </style>
 </head>
-  
+
 <body>
 
-    <div class="bg-overlay"></div>
-  
     <div class="container player-container">
 
         <main class="player-card">
-            
-            <div class="logo-area">
-                <i class="fa-solid fa-radio" aria-hidden="true"></i>
-            </div>
-            
-            <h1 class="station-name">KAHTA FM 96.7</h1>
 
-            <div class="station-slogan">
-                Her Tarzın En İyisi.
-            </div>
+            <!-- Üst bilgi alanı -->
 
-            <div class="frequency" aria-hidden="true">
-                96.7
-            </div>
+            <header class="station-header">
 
-            <div class="frequency-label">
-                FM · CANLI RADYO
-            </div>
-
-            <div class="wave-container" aria-hidden="true">
-
-                <div class="wave-line"></div>
-
-                <div class="sound-wave">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
+                <div class="station-type">
+                    <span class="live-dot" aria-hidden="true"></span>
+                    RADYO İSTASYONU
                 </div>
 
-                <div class="wave-line"></div>
+                <div class="station-location">
+                    ADIYAMAN / TR
+                </div>
+
+            </header>
+
+            <!-- KAHTA FM kurumsal logosu -->
+
+            <div class="brand">
+
+                <h1 class="station-name" aria-label="Kahta FM 96.7">
+
+                    <svg
+                        class="brand-logo"
+                        viewBox="0 0 440 180"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true">
+
+                        <g
+                            fill="#f5f5f5"
+                            font-family="Arial, Helvetica, sans-serif"
+                            font-weight="900">
+
+                            <text
+                                x="0"
+                                y="77"
+                                font-size="88"
+                                letter-spacing="-5"
+                                textLength="274"
+                                lengthAdjust="spacingAndGlyphs">KAHTA</text>
+
+                            <text
+                                x="0"
+                                y="178"
+                                font-size="115"
+                                letter-spacing="-6"
+                                textLength="167"
+                                lengthAdjust="spacingAndGlyphs">FM</text>
+
+                        </g>
+
+                        <!-- Yükselen sinyal çubukları -->
+
+                        <g fill="#ff3d5a">
+
+                            <rect x="234" y="102" width="20" height="76"/>
+                            <rect x="265" y="85" width="20" height="93"/>
+                            <rect x="296" y="68" width="20" height="110"/>
+                            <rect x="327" y="51" width="20" height="127"/>
+                            <rect x="358" y="34" width="20" height="144"/>
+                            <rect x="389" y="17" width="20" height="161"/>
+                            <rect x="420" y="0" width="20" height="178"/>
+
+                        </g>
+
+                    </svg>
+
+                </h1>
 
             </div>
-            
-            <audio id="canli" preload="none"></audio>
-            
-            <button class="play-btn" id="ctrlBtn" onclick="togglePlay()" aria-label="Radyoyu Oynat">
-                <i class="fa-solid fa-play" id="playIcon"></i>
-            </button>
 
-            <h2 class="player-title">
-                Canlı Yayını Dinle
-            </h2>
-            
-            <p class="status-text" id="status">Yayın hazır, dinlemek için oynatın.</p>
-            
-            <a href="https://kahtafm.com" class="footer-link">www.kahtafm.com</a>
+            <!-- Tek satırlı slogan -->
+
+            <div class="station-slogan">
+                <span>Her tarzın <strong>en iyisi.</strong></span>
+            </div>
+
+            <!-- FM frekans paneli -->
+
+            <section class="frequency-panel" aria-label="96.7 MHz FM frekansı">
+
+                <div class="frequency-header">
+
+                    <span class="frequency-label">
+                        FM FREKANSI
+                    </span>
+
+                    <span class="frequency-unit">
+                        MHz
+                    </span>
+
+                </div>
+
+                <div class="frequency-value">
+                    96.7
+                </div>
+
+                <!-- Frekans skalası -->
+
+                <svg
+                    class="frequency-scale"
+                    viewBox="0 0 400 44"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true">
+
+                    <defs>
+
+                        <pattern
+                            id="scaleTicks"
+                            x="10"
+                            y="0"
+                            width="9.5"
+                            height="44"
+                            patternUnits="userSpaceOnUse">
+
+                            <path
+                                d="M0 10V17"
+                                stroke="#676a73"
+                                stroke-width="1.2"/>
+
+                        </pattern>
+
+                    </defs>
+
+                    <!-- Küçük ölçüm çizgileri -->
+
+                    <rect
+                        x="10"
+                        y="0"
+                        width="381"
+                        height="25"
+                        fill="url(#scaleTicks)"/>
+
+                    <!-- Ana frekans çizgileri -->
+
+                    <g stroke="#898c95" stroke-width="1.3">
+
+                        <path d="M10 10V27"/>
+                        <path d="M105 10V27"/>
+                        <path d="M200 10V27"/>
+                        <path d="M295 10V27"/>
+                        <path d="M390 10V27"/>
+
+                    </g>
+
+                    <!-- 96.7 MHz göstergesi -->
+
+                    <path
+                        d="M175.3 0V29"
+                        stroke="#ff3d5a"
+                        stroke-width="3.5"/>
+
+                    <!-- Frekans değerleri -->
+
+                    <g
+                        fill="#a0a2aa"
+                        font-family="Arial, sans-serif"
+                        font-size="11"
+                        text-anchor="middle">
+
+                        <text x="10" y="42">88</text>
+                        <text x="105" y="42">93</text>
+                        <text x="200" y="42">98</text>
+                        <text x="295" y="42">103</text>
+                        <text x="390" y="42">108</text>
+
+                    </g>
+
+                </svg>
+
+            </section>
+
+            <!-- Orijinal ses oynatıcı -->
+
+            <audio id="canli" preload="none"></audio>
+
+            <!-- Canlı yayın kontrol paneli -->
+
+            <div class="playback-panel">
+
+                <button class="play-btn" id="ctrlBtn" onclick="togglePlay()" aria-label="Radyoyu Oynat">
+                    <i class="fa-solid fa-play" id="playIcon"></i>
+                </button>
+
+                <div class="playback-info">
+
+                    <h2 class="player-title">
+                        Canlı yayını dinle
+                    </h2>
+
+                    <p class="status-text" id="status">Yayın hazır</p>
+
+                </div>
+
+                <!-- Dekoratif ses dalgası -->
+
+                <div class="sound-wave" aria-hidden="true">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </div>
+
+            </div>
+
+            <!-- Alt bilgi -->
+
+            <footer class="station-footer">
+
+                <a href="https://kahtafm.com" class="footer-link">
+                    kahtafm.com
+                </a>
+
+                <span class="footer-frequency">
+                    96.7 FM
+                </span>
+
+            </footer>
 
         </main>
 
@@ -546,5 +841,6 @@
             }
         };
     </script>
+
 </body>
 </html>
