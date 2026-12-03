@@ -1,75 +1,67 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#1a1a1a">
-
+    
     <title>Kahta FM 96.7 - Canlı Radyo Dinle</title>
-
-    <meta name="description" content="Kahta FM 96.7 canlı yayın sayfası. Adıyaman Kahta'nın en sevilen radyosu Kahta FM'i canlı dinleyin. Her tarzın en iyisi!">
+    <meta name="description" content="Kahta FM 96.7 canlı yayın sayfası. Adıyaman Kahta'nın en sevilen radyosu Kahta FM'i kesintisiz, yüksek ses kalitesiyle hemen canlı dinleyin. Her tarzın en iyisi!">
     <meta name="keywords" content="kahta fm, kahta fm dinle, kahta radyo, adıyaman radyoları, kahta fm 96.7, canlı radyo dinle, kahta canlı yayın">
     <meta name="author" content="Kahta FM">
     <meta name="robots" content="index, follow">
-
     <link rel="canonical" href="https://kahtafm.com/">
-
-    <!-- Open Graph -->
+    
+    <!-- Open Graph / WhatsApp / Facebook -->
     <meta property="og:locale" content="tr_TR">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Kahta FM 96.7 - Adıyaman Kahta Canlı Radyo Dinle">
-    <meta property="og:description" content="Kahta FM 96.7'yi hemen canlı dinleyin. Her tarzın en iyisi!">
+    <meta property="og:description" content="Kahta FM 96.7'yi kesintisiz, yüksek ses kalitesiyle hemen canlı dinleyin. Her tarzın en iyisi!">
     <meta property="og:url" content="https://kahtafm.com/">
     <meta property="og:site_name" content="Kahta FM">
     <meta property="og:image" content="https://kahtafm.com/images/logo.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
 
-    <!-- Twitter / X -->
+    <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Kahta FM 96.7 - Adıyaman Kahta Canlı Radyo Dinle">
-    <meta name="twitter:description" content="Kahta FM 96.7 canlı yayınını hemen dinleyin.">
-    <meta name="twitter:image" content="https://kahtafm.com/images/logo.jpg">
+    <meta name="twitter:description" content="Adıyaman Kahta'nın ilk ve tek radyosu Kahta FM 96.7 canlı yayınını kesintisiz dinleyin.">
+    <meta name="twitter:image" content="https://kahtafm.com/images/logo.png">
 
-    <!-- Google doğrulama -->
-    <meta name="google-site-verification" content="-bLznMO461V9GbN_Vqhr3MKRxp1e-zyy_XjZ-gahAiA">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="/images/favicon.png">
-    <link rel="apple-touch-icon" href="/images/favicon.png">
-
-    <!-- Yapısal veri -->
+    <meta name="google-site-verification" content="-bLznMO461V9GbN_Vqhr3MKRxp1e-zyy_XjZ-gahAiA" />
+    
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
+    
+    <!-- Google Yapısal Veri (RadioStation Schema) -->
     <script type="application/ld+json">
     {
-        "@context": "https://schema.org",
-        "@type": "RadioStation",
-        "name": "Kahta FM 96.7",
-        "alternateName": "Kahta FM",
-        "url": "https://kahtafm.com/",
-        "logo": "https://kahtafm.com/images/logo.jpg",
-        "slogan": "Her Tarzın En İyisi.",
-        "areaServed": {
-            "@type": "AdministrativeArea",
-            "name": "Kahta, Adıyaman, Türkiye"
-        }
+      "@context": "https://schema.org",
+      "@type": "RadioStation",
+      "name": "Kahta FM 96.7",
+      "alternateName": "Kahta FM",
+      "url": "https://kahtafm.com/",
+      "logo": "https://kahtafm.com/images/logo.jpg",
+      "slogan": "Her Tarzın En İyisi.",
+      "broadcastFrequency": "96.7 FM",
+      "areaServed": {
+        "@type": "AdministrativeArea",
+        "name": "Kahta, Adıyaman, Türkiye"
+      }
     }
     </script>
 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
-        :root {
-            --pink: #ff3366;
-            --orange: #ff6633;
-            --accent: #ffaa66;
-            --muted: #b3b3b3;
-            --card-width: 520px;
-            --card-height: 760px;
-        }
-
         * {
             box-sizing: border-box;
         }
 
-        html,
-        body {
+        html, body {
             min-height: 100%;
             margin: 0;
             padding: 0;
@@ -77,26 +69,26 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #1a1a1a url('/images/02.jpg') no-repeat center center fixed;
+            background: #1a1a1a url('images/02.jpg') no-repeat center center fixed;
             background-size: cover;
-            color: #ffffff;
+            color: #fff;
             -webkit-font-smoothing: antialiased;
         }
-
-        /* Arka plan */
 
         .bg-overlay {
             position: fixed;
             inset: 0;
+            width: 100%;
+            height: 100%;
             background: rgba(0, 0, 0, 0.65);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
-            z-index: 0;
+            z-index: 1;
         }
 
-        .page-container {
+        .player-container {
             position: relative;
-            z-index: 1;
+            z-index: 2;
             min-height: 100vh;
             min-height: 100dvh;
             display: flex;
@@ -105,17 +97,15 @@
             padding: 24px 16px;
         }
 
-        /* Ana kart */
-
         .player-card {
-            width: 100%;
-            max-width: var(--card-width);
-            min-height: var(--card-height);
-            padding: 35px 30px;
-            text-align: center;
             background: rgba(255, 255, 255, 0.10);
             border: 1px solid rgba(255, 255, 255, 0.15);
             border-radius: 24px;
+            padding: 35px 30px;
+            width: 100%;
+            max-width: 520px;
+            min-height: 760px;
+            text-align: center;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
             display: flex;
             flex-direction: column;
@@ -123,32 +113,26 @@
             justify-content: center;
         }
 
-        /* Radyo logosu */
-
         .logo-area {
             width: 100px;
             height: 100px;
             flex-shrink: 0;
-            margin: 0 auto 20px;
-            background: linear-gradient(
-                135deg,
-                var(--pink),
-                var(--orange)
-            );
+            background: linear-gradient(135deg, #ff3366, #ff6633);
             border-radius: 50%;
+            margin: 0 auto 20px;
             display: flex;
             justify-content: center;
             align-items: center;
             box-shadow: 0 10px 25px rgba(255, 51, 102, 0.3);
         }
 
-        .logo-area svg {
-            width: 52px;
-            height: 52px;
-            color: #ffffff;
+        .logo-area i {
+            font-size: 46px;
+            color: white;
         }
 
-        .station-name {
+        h1.station-name {
+            color: #fff;
             font-size: 28px;
             font-weight: 700;
             letter-spacing: 1px;
@@ -156,7 +140,7 @@
         }
 
         .station-slogan {
-            color: var(--accent);
+            color: #ffaa66;
             font-size: 13px;
             font-weight: 500;
             text-transform: uppercase;
@@ -164,20 +148,20 @@
             margin-bottom: 20px;
         }
 
-        /* Radyo frekansı */
+        /* Büyük frekans yazısı */
 
         .frequency {
             font-size: clamp(95px, 24vw, 145px);
             font-weight: 900;
             line-height: 1.1;
-            letter-spacing: -6px;
+            letter-spacing: -5px;
             margin: 0;
-            color: var(--orange);
+            color: #ff6633;
             background: linear-gradient(
                 120deg,
-                var(--pink) 10%,
+                #ff3366 10%,
                 #ff6655 50%,
-                var(--accent) 100%
+                #ffaa66 100%
             );
             -webkit-background-clip: text;
             background-clip: text;
@@ -185,14 +169,14 @@
         }
 
         .frequency-label {
-            color: var(--accent);
+            color: #ffaa66;
             font-size: 12px;
             font-weight: 600;
             letter-spacing: 4px;
             margin: 8px 0 0;
         }
 
-        /* Ses dalgası */
+        /* Dekoratif ses dalgası */
 
         .wave-container {
             display: flex;
@@ -205,11 +189,7 @@
         .wave-line {
             width: 55px;
             height: 1px;
-            background: linear-gradient(
-                90deg,
-                var(--pink),
-                var(--accent)
-            );
+            background: linear-gradient(90deg, #ff3366, #ffaa66);
         }
 
         .sound-wave {
@@ -223,24 +203,59 @@
         .sound-wave span {
             display: block;
             width: 4px;
-            height: var(--height);
             border-radius: 5px;
-            background: linear-gradient(
-                to top,
-                var(--pink),
-                var(--accent)
-            );
-            transform: scaleY(0.65);
+            background: linear-gradient(to top, #ff3366, #ffaa66);
+            animation: wave 1.2s ease-in-out infinite;
         }
 
-        .player-card.is-playing .sound-wave span {
-            animation: wave 1.2s ease-in-out infinite;
-            animation-delay: var(--delay);
+        .sound-wave span:nth-child(1) {
+            height: 10px;
+            animation-delay: 0s;
+        }
+
+        .sound-wave span:nth-child(2) {
+            height: 18px;
+            animation-delay: 0.1s;
+        }
+
+        .sound-wave span:nth-child(3) {
+            height: 28px;
+            animation-delay: 0.2s;
+        }
+
+        .sound-wave span:nth-child(4) {
+            height: 36px;
+            animation-delay: 0.3s;
+        }
+
+        .sound-wave span:nth-child(5) {
+            height: 40px;
+            animation-delay: 0.4s;
+        }
+
+        .sound-wave span:nth-child(6) {
+            height: 36px;
+            animation-delay: 0.3s;
+        }
+
+        .sound-wave span:nth-child(7) {
+            height: 28px;
+            animation-delay: 0.2s;
+        }
+
+        .sound-wave span:nth-child(8) {
+            height: 18px;
+            animation-delay: 0.1s;
+        }
+
+        .sound-wave span:nth-child(9) {
+            height: 10px;
+            animation-delay: 0s;
         }
 
         @keyframes wave {
             0%, 100% {
-                transform: scaleY(0.4);
+                transform: scaleY(0.65);
             }
 
             50% {
@@ -255,32 +270,26 @@
             height: 90px;
             flex-shrink: 0;
             border-radius: 50%;
-            background: #ffffff;
+            background: #fff;
             border: none;
-            color: #222222;
+            color: #222;
+            font-size: 32px;
             display: flex;
             justify-content: center;
             align-items: center;
             margin: 0 auto 24px;
             padding: 0;
             cursor: pointer;
-            -webkit-tap-highlight-color: transparent;
-            transition: transform 0.3s ease,
-                        background 0.3s ease,
-                        box-shadow 0.3s ease;
+            transition: all 0.3s ease;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-        }
-
-        .play-btn svg {
-            width: 35px;
-            height: 35px;
-            fill: currentColor;
+            -webkit-tap-highlight-color: transparent;
         }
 
         @media (hover: hover) {
             .play-btn:hover {
                 transform: scale(1.08);
-                background: var(--accent);
+                background: #ffaa66;
+                color: #222;
             }
         }
 
@@ -288,102 +297,51 @@
             transform: scale(0.96);
         }
 
-        .play-btn:focus-visible,
-        .footer-link:focus-visible {
-            outline: 3px solid var(--accent);
+        .play-btn:focus-visible {
+            outline: 3px solid #ffaa66;
             outline-offset: 5px;
         }
 
-        .player-card.is-playing .play-btn {
-            background: linear-gradient(
-                135deg,
-                var(--pink),
-                var(--orange)
-            );
-            color: #ffffff;
+        .play-btn:has(.fa-pause) {
+            background: linear-gradient(135deg, #ff3366, #ff6633);
+            color: #fff;
             box-shadow: 0 0 30px rgba(255, 51, 102, 0.35);
         }
 
-        .play-btn .pause-icon,
-        .play-btn .loading-icon {
-            display: none;
-        }
-
-        .player-card.is-playing .play-icon {
-            display: none;
-        }
-
-        .player-card.is-playing .pause-icon {
-            display: block;
-        }
-
-        .player-card.is-loading .play-icon,
-        .player-card.is-loading .pause-icon {
-            display: none;
-        }
-
-        .player-card.is-loading .loading-icon {
-            display: block;
-        }
-
-        .loading-icon {
-            animation: spin 0.8s linear infinite;
-        }
-
-        @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-        /* Yayın durumu */
+        /* Yayın başlığı ve durum mesajı */
 
         .player-title {
+            color: #fff;
             font-size: clamp(21px, 5vw, 27px);
             font-weight: 700;
             margin: 0 0 12px;
         }
 
         .status-text {
-            color: var(--muted);
+            color: #b3b3b3;
             font-size: 14px;
             line-height: 1.6;
             min-height: 45px;
             margin: 0 auto;
             display: flex;
-            justify-content: center;
             align-items: center;
+            justify-content: center;
         }
-
-        .status-text.success {
-            color: #66ff99;
-        }
-
-        .status-text.error {
-            color: #ff8a9e;
-        }
-
-        .status-text.loading {
-            color: var(--accent);
-        }
-
-        /* Alt bağlantı */
 
         .footer-link {
-            display: block;
-            width: fit-content;
             color: rgba(255, 255, 255, 0.65);
-            font-size: 13px;
             text-decoration: none;
+            font-size: 13px;
             margin: 25px auto 0;
-            transition: color 0.3s ease;
+            display: inline-block;
+            transition: color 0.3s;
         }
 
         .footer-link:hover {
-            color: #ffffff;
+            color: #fff;
         }
 
-        /* Mobil görünüm */
+        /* Mobil uyumluluk */
 
         @media (max-width: 480px) {
             .player-card {
@@ -397,12 +355,11 @@
                 margin-bottom: 16px;
             }
 
-            .logo-area svg {
-                width: 45px;
-                height: 45px;
+            .logo-area i {
+                font-size: 40px;
             }
 
-            .station-name {
+            h1.station-name {
                 font-size: 25px;
             }
 
@@ -423,20 +380,13 @@
             .play-btn {
                 width: 80px;
                 height: 80px;
-            }
-
-            .play-btn svg {
-                width: 30px;
-                height: 30px;
+                font-size: 30px;
             }
         }
 
-        /* Erişilebilirlik */
-
         @media (prefers-reduced-motion: reduce) {
-            .sound-wave span,
-            .loading-icon {
-                animation: none !important;
+            .sound-wave span {
+                animation: none;
             }
 
             .play-btn,
@@ -446,48 +396,24 @@
         }
     </style>
 </head>
-
+  
 <body>
 
-    <div class="bg-overlay" aria-hidden="true"></div>
+    <div class="bg-overlay"></div>
+  
+    <div class="container player-container">
 
-    <div class="page-container">
-
-        <main class="player-card" id="playerCard">
-
-            <!-- Radyo logosu -->
-
-            <div class="logo-area" aria-hidden="true">
-
-                <svg viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="1.8"
-                     stroke-linecap="round"
-                     stroke-linejoin="round">
-
-                    <path d="M4 8L19 2"/>
-                    <rect x="2" y="8" width="20" height="13" rx="2"/>
-                    <path d="M2 12h20"/>
-                    <path d="M6 16h5"/>
-                    <path d="M6 18h5"/>
-                    <circle cx="17" cy="16.5" r="2.5"/>
-
-                </svg>
-
+        <main class="player-card">
+            
+            <div class="logo-area">
+                <i class="fa-solid fa-radio" aria-hidden="true"></i>
             </div>
-
-            <!-- İstasyon adı -->
-
-            <h1 class="station-name">
-                KAHTA FM 96.7
-            </h1>
+            
+            <h1 class="station-name">KAHTA FM 96.7</h1>
 
             <div class="station-slogan">
                 Her Tarzın En İyisi.
             </div>
-
-            <!-- Frekans -->
 
             <div class="frequency" aria-hidden="true">
                 96.7
@@ -497,279 +423,81 @@
                 FM · CANLI RADYO
             </div>
 
-            <!-- Animasyonlu ses dalgası -->
-
             <div class="wave-container" aria-hidden="true">
 
                 <div class="wave-line"></div>
 
                 <div class="sound-wave">
-                    <span style="--height:10px;--delay:0s"></span>
-                    <span style="--height:18px;--delay:0.1s"></span>
-                    <span style="--height:28px;--delay:0.2s"></span>
-                    <span style="--height:36px;--delay:0.3s"></span>
-                    <span style="--height:40px;--delay:0.4s"></span>
-                    <span style="--height:36px;--delay:0.3s"></span>
-                    <span style="--height:28px;--delay:0.2s"></span>
-                    <span style="--height:18px;--delay:0.1s"></span>
-                    <span style="--height:10px;--delay:0s"></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
                 </div>
 
                 <div class="wave-line"></div>
 
             </div>
-
-            <!-- Radyo oynatıcı -->
-
+            
             <audio id="canli" preload="none"></audio>
-
-            <!-- Oynatma butonu -->
-
-            <button
-                class="play-btn"
-                id="ctrlBtn"
-                type="button"
-                aria-label="Radyoyu oynat">
-
-                <!-- Play -->
-
-                <svg class="play-icon"
-                     viewBox="0 0 24 24"
-                     aria-hidden="true">
-
-                    <path d="M6 3.8c0-.8.9-1.3 1.6-.9l13 8.2c.7.4.7 1.4 0 1.8l-13 8.2c-.7.4-1.6-.1-1.6-.9V3.8z"/>
-
-                </svg>
-
-                <!-- Pause -->
-
-                <svg class="pause-icon"
-                     viewBox="0 0 24 24"
-                     aria-hidden="true">
-
-                    <rect x="5" y="4" width="5" height="16" rx="1"/>
-                    <rect x="14" y="4" width="5" height="16" rx="1"/>
-
-                </svg>
-
-                <!-- Loading -->
-
-                <svg class="loading-icon"
-                     viewBox="0 0 24 24"
-                     aria-hidden="true">
-
-                    <circle
-                        cx="12"
-                        cy="12"
-                        r="9"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="3"
-                        stroke-opacity="0.2"/>
-
-                    <path
-                        d="M12 3a9 9 0 0 1 9 9"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="3"
-                        stroke-linecap="round"/>
-
-                </svg>
-
+            
+            <button class="play-btn" id="ctrlBtn" onclick="togglePlay()" aria-label="Radyoyu Oynat">
+                <i class="fa-solid fa-play" id="playIcon"></i>
             </button>
 
             <h2 class="player-title">
                 Canlı Yayını Dinle
             </h2>
-
-            <p class="status-text"
-               id="status"
-               role="status"
-               aria-live="polite">
-
-                Yayın hazır, dinlemek için oynatın.
-
-            </p>
-
-            <a href="/" class="footer-link">
-                www.kahtafm.com
-            </a>
+            
+            <p class="status-text" id="status">Yayın hazır, dinlemek için oynatın.</p>
+            
+            <a href="https://kahtafm.com" class="footer-link">www.kahtafm.com</a>
 
         </main>
 
     </div>
 
     <script>
-        // Orijinal radyo yayın adresi
-
         const encUrl = "aHR0cHM6Ly95YXlpbi5rYWh0YWZtOTY3LmNvbS50ci84MTAwL3N0cmVhbQ==";
-
         const player = document.getElementById('canli');
-        const card = document.getElementById('playerCard');
         const ctrlBtn = document.getElementById('ctrlBtn');
+        const playIcon = document.getElementById('playIcon');
         const statusText = document.getElementById('status');
+        
+        window.addEventListener('DOMContentLoaded', () => {
+            const source = document.createElement('source');
+            source.src = atob(encUrl);
+            source.type = "audio/mpeg";
+            player.appendChild(source);
+        });
 
-        let wantsPlayback = false;
-        let requestId = 0;
-
-        // Orijinal kaynak ekleme yöntemi
-
-        const source = document.createElement('source');
-
-        source.src = atob(encUrl);
-        source.type = "audio/mpeg";
-
-        player.appendChild(source);
-
-        // Durum mesajları
-
-        function setStatus(message, type = '') {
-            statusText.textContent = message;
-
-            statusText.className =
-                'status-text' + (type ? ' ' + type : '');
-        }
-
-        function resetVisuals() {
-            card.classList.remove('is-playing', 'is-loading');
-
-            ctrlBtn.setAttribute(
-                'aria-label',
-                'Radyoyu oynat'
-            );
-        }
-
-        function showError() {
-            if (!wantsPlayback) return;
-
-            wantsPlayback = false;
-            requestId++;
-
-            player.pause();
-            resetVisuals();
-
-            setStatus(
-                'Yayın bağlantısında sorun oluştu. Tekrar deneyin.',
-                'error'
-            );
-        }
-
-        // Oynat / durdur
-
-        ctrlBtn.addEventListener('click', async () => {
-
-            if (wantsPlayback) {
-
-                wantsPlayback = false;
-                requestId++;
-
+        function togglePlay() {
+            if (player.paused) {
+                player.play();
+                playIcon.className = "fa-solid fa-pause";
+                statusText.innerText = "Canlı yayın oynatılıyor...";
+                statusText.style.color = "#66ff99";
+            } else {
                 player.pause();
-                resetVisuals();
-
-                setStatus('Yayın durduruldu.');
-
-                return;
+                playIcon.className = "fa-solid fa-play";
+                statusText.innerText = "Yayın durduruldu.";
+                statusText.style.color = "#b3b3b3";
             }
+        }
 
-            wantsPlayback = true;
-
-            const currentRequest = ++requestId;
-
-            card.classList.remove('is-playing');
-            card.classList.add('is-loading');
-
-            ctrlBtn.setAttribute(
-                'aria-label',
-                'Bağlantıyı iptal et'
-            );
-
-            setStatus(
-                'Canlı yayına bağlanılıyor...',
-                'loading'
-            );
-
-            try {
-
-                // Önceki bağlantıda hata varsa yeniden yükle
-
-                if (
-                    player.error ||
-                    player.networkState === HTMLMediaElement.NETWORK_NO_SOURCE
-                ) {
-                    player.load();
-                }
-
-                await player.play();
-
-            } catch (error) {
-
-                if (
-                    !wantsPlayback ||
-                    currentRequest !== requestId
-                ) {
-                    return;
-                }
-
-                console.error('Radyo yayın hatası:', error);
-
-                showError();
-
+        // Güvenlik Korumaları
+        document.addEventListener('contextmenu', event => event.preventDefault());
+        document.onkeydown = function(e) {
+            if (e.keyCode == 123 || 
+                (e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) || 
+                (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0))) {
+                return false;
             }
-
-        });
-
-        // Yayın gerçekten başladığında
-
-        player.addEventListener('playing', () => {
-
-            if (!wantsPlayback || player.paused) return;
-
-            card.classList.remove('is-loading');
-            card.classList.add('is-playing');
-
-            ctrlBtn.setAttribute(
-                'aria-label',
-                'Radyoyu durdur'
-            );
-
-            setStatus(
-                'Canlı yayın oynatılıyor...',
-                'success'
-            );
-
-        });
-
-        // Yayın durdurulduğunda
-
-        player.addEventListener('pause', () => {
-
-            if (!wantsPlayback || !player.paused) return;
-
-            wantsPlayback = false;
-            requestId++;
-
-            resetVisuals();
-
-            setStatus('Yayın durduruldu.');
-
-        });
-
-        // Yayın yüklenirken
-
-        player.addEventListener('waiting', () => {
-
-            if (!wantsPlayback || player.paused) return;
-
-            card.classList.remove('is-playing');
-            card.classList.add('is-loading');
-
-            setStatus(
-                'Yayın yükleniyor...',
-                'loading'
-            );
-
-        });
-
-        // Bağlantı hataları
-
-        p
+        };
+    </script>
+</body>
+</html>
