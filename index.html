@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#1a1a1a">
+    <meta name="theme-color" content="#151318">
     
     <title>Kahta FM 96.7 - Canlı Radyo Dinle</title>
     <meta name="description" content="Kahta FM 96.7 canlı yayın sayfası. Adıyaman Kahta'nın en sevilen radyosu Kahta FM'i kesintisiz, yüksek ses kalitesiyle hemen canlı dinleyin. Her tarzın en iyisi!">
@@ -67,12 +67,22 @@
             padding: 0;
         }
 
+        /* Yeni koyu gradyan arka plan */
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #1a1a1a url('images/02.jpg') no-repeat center center fixed;
-            background-size: cover;
+            background: radial-gradient(
+                ellipse at center,
+                #453139 0%,
+                #30252d 28%,
+                #201b23 52%,
+                #131318 80%
+            );
+            background-color: #131318;
+            background-attachment: fixed;
             color: #fff;
             -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
         }
 
         .bg-overlay {
@@ -80,11 +90,16 @@
             inset: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.65);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
+            background: radial-gradient(
+                ellipse at center,
+                rgba(255, 120, 90, 0.04) 0%,
+                transparent 65%
+            );
             z-index: 1;
+            pointer-events: none;
         }
+
+        /* Ana sayfa yerleşimi */
 
         .player-container {
             position: relative;
@@ -97,39 +112,57 @@
             padding: 24px 16px;
         }
 
+        /* Cam efektli ana kart */
+
         .player-card {
-            background: rgba(255, 255, 255, 0.10);
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0.075),
+                rgba(255, 255, 255, 0.055)
+            );
+            border: 1px solid rgba(255, 255, 255, 0.18);
             border-radius: 24px;
             padding: 35px 30px;
             width: 100%;
             max-width: 520px;
             min-height: 760px;
             text-align: center;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.04);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
         }
+
+        /* Radyo logosu */
 
         .logo-area {
             width: 100px;
             height: 100px;
             flex-shrink: 0;
-            background: linear-gradient(135deg, #ff3366, #ff6633);
+            background: linear-gradient(
+                135deg,
+                #ff3366,
+                #ff6633
+            );
             border-radius: 50%;
             margin: 0 auto 20px;
             display: flex;
             justify-content: center;
             align-items: center;
-            box-shadow: 0 10px 25px rgba(255, 51, 102, 0.3);
+            box-shadow: 0 10px 25px rgba(255, 51, 102, 0.15);
         }
 
         .logo-area i {
             font-size: 46px;
             color: white;
         }
+
+        /* Radyo adı ve slogan */
 
         h1.station-name {
             color: #fff;
@@ -189,7 +222,11 @@
         .wave-line {
             width: 55px;
             height: 1px;
-            background: linear-gradient(90deg, #ff3366, #ffaa66);
+            background: linear-gradient(
+                90deg,
+                #ff3366,
+                #ffaa66
+            );
         }
 
         .sound-wave {
@@ -204,7 +241,11 @@
             display: block;
             width: 4px;
             border-radius: 5px;
-            background: linear-gradient(to top, #ff3366, #ffaa66);
+            background: linear-gradient(
+                to top,
+                #ff3366,
+                #ffaa66
+            );
             animation: wave 1.2s ease-in-out infinite;
         }
 
@@ -303,12 +344,16 @@
         }
 
         .play-btn:has(.fa-pause) {
-            background: linear-gradient(135deg, #ff3366, #ff6633);
+            background: linear-gradient(
+                135deg,
+                #ff3366,
+                #ff6633
+            );
             color: #fff;
             box-shadow: 0 0 30px rgba(255, 51, 102, 0.35);
         }
 
-        /* Yayın başlığı ve durum mesajı */
+        /* Yayın başlığı */
 
         .player-title {
             color: #fff;
@@ -328,6 +373,8 @@
             justify-content: center;
         }
 
+        /* Alt bağlantı */
+
         .footer-link {
             color: rgba(255, 255, 255, 0.65);
             text-decoration: none;
@@ -341,7 +388,7 @@
             color: #fff;
         }
 
-        /* Mobil uyumluluk */
+        /* Mobil görünüm */
 
         @media (max-width: 480px) {
             .player-card {
