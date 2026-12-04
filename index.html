@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="tr">
 <head>
@@ -20,7 +19,7 @@
     <meta property="og:description" content="Kahta FM 96.7'yi kesintisiz, yüksek ses kalitesiyle hemen canlı dinleyin. Her tarzın en iyisi!">
     <meta property="og:url" content="https://kahtafm.com/">
     <meta property="og:site_name" content="Kahta FM">
-    <meta property="og:image" content="https://kahtafm.com/images/logo.png">
+    <meta property="og:image" content="https://kahtafm.com/images/logo.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
 
@@ -249,8 +248,6 @@
             margin: 7px 0 14px;
         }
 
-        /* Radyo frekans skalası */
-
         .frequency-scale {
             display: block;
             width: 100%;
@@ -360,49 +357,31 @@
 
         .sound-wave span:nth-child(2) {
             height: 21px;
-        }
-
-        .sound-wave span:nth-child(3) {
-            height: 34px;
-        }
-
-        .sound-wave span:nth-child(4) {
-            height: 17px;
-        }
-
-        .sound-wave span:nth-child(5) {
-            height: 27px;
-        }
-
-        .sound-wave span:nth-child(6) {
-            height: 12px;
-        }
-
-        /* Oynatma simgesi duraklatmaya
-           dönüştüğünde dekoratif animasyon */
-
-        .playback-panel:has(.fa-pause) .sound-wave span {
-            animation: soundWave 0.9s ease-in-out infinite alternate;
-        }
-
-        .sound-wave span:nth-child(2) {
             animation-delay: 0.15s !important;
         }
 
         .sound-wave span:nth-child(3) {
+            height: 34px;
             animation-delay: 0.3s !important;
         }
 
         .sound-wave span:nth-child(4) {
+            height: 17px;
             animation-delay: 0.1s !important;
         }
 
         .sound-wave span:nth-child(5) {
+            height: 27px;
             animation-delay: 0.25s !important;
         }
 
         .sound-wave span:nth-child(6) {
+            height: 12px;
             animation-delay: 0.4s !important;
+        }
+
+        .playback-panel:has(.fa-pause) .sound-wave span {
+            animation: soundWave 0.9s ease-in-out infinite alternate;
         }
 
         @keyframes soundWave {
@@ -587,7 +566,7 @@
                 </div>
 
                 <div class="station-location">
-                    KAHTA / TR
+                    ADIYAMAN / TR
                 </div>
 
             </header>
@@ -626,8 +605,6 @@
                                 lengthAdjust="spacingAndGlyphs">FM</text>
 
                         </g>
-
-                        <!-- Yükselen sinyal çubukları -->
 
                         <g fill="#ff3d5a">
 
@@ -673,8 +650,6 @@
                     96.7
                 </div>
 
-                <!-- Frekans skalası -->
-
                 <svg
                     class="frequency-scale"
                     viewBox="0 0 400 44"
@@ -700,16 +675,12 @@
 
                     </defs>
 
-                    <!-- Küçük ölçüm çizgileri -->
-
                     <rect
                         x="10"
                         y="0"
                         width="381"
                         height="25"
                         fill="url(#scaleTicks)"/>
-
-                    <!-- Ana frekans çizgileri -->
 
                     <g stroke="#898c95" stroke-width="1.3">
 
@@ -721,14 +692,10 @@
 
                     </g>
 
-                    <!-- 96.7 MHz göstergesi -->
-
                     <path
                         d="M175.3 0V29"
                         stroke="#ff3d5a"
                         stroke-width="3.5"/>
-
-                    <!-- Frekans değerleri -->
 
                     <g
                         fill="#a0a2aa"
@@ -748,16 +715,31 @@
 
             </section>
 
-            <!-- Orijinal ses oynatıcı -->
+            <!-- Orijinal yayın oynatıcısı -->
 
             <audio id="canli" preload="none"></audio>
+
+            <!-- Mono ses düzeltmeli oynatıcı -->
+
+            <audio
+                id="monoAudio"
+                crossorigin="anonymous"
+                preload="none">
+            </audio>
 
             <!-- Canlı yayın kontrol paneli -->
 
             <div class="playback-panel">
 
-                <button class="play-btn" id="ctrlBtn" onclick="togglePlay()" aria-label="Radyoyu Oynat">
+                <button
+                    class="play-btn"
+                    id="ctrlBtn"
+                    type="button"
+                    onclick="togglePlay()"
+                    aria-label="Radyoyu Oynat">
+
                     <i class="fa-solid fa-play" id="playIcon"></i>
+
                 </button>
 
                 <div class="playback-info">
@@ -766,11 +748,17 @@
                         Canlı yayını dinle
                     </h2>
 
-                    <p class="status-text" id="status">Yayın hazır</p>
+                    <p
+                        class="status-text"
+                        id="status"
+                        role="status"
+                        aria-live="polite">
+
+                        Yayın hazır
+
+                    </p>
 
                 </div>
-
-                <!-- Dekoratif ses dalgası -->
 
                 <div class="sound-wave" aria-hidden="true">
 
@@ -804,39 +792,474 @@
     </div>
 
     <script>
+        // Orijinal yayın adresi
+
         const encUrl = "aHR0cHM6Ly95YXlpbi5rYWh0YWZtOTY3LmNvbS50ci84MTAwL3N0cmVhbQ==";
+
+        const streamUrl = atob(encUrl);
+
         const player = document.getElementById('canli');
+        const monoAudio = document.getElementById('monoAudio');
         const ctrlBtn = document.getElementById('ctrlBtn');
         const playIcon = document.getElementById('playIcon');
         const statusText = document.getElementById('status');
-        
+
+        let audioContext = null;
+        let sourceNode = null;
+        let monoGain = null;
+        let merger = null;
+
+        let activePlayer = null;
+        let wantsPlayback = false;
+        let requestId = 0;
+        let audioGraphReady = false;
+        let monoUnavailable = false;
+
+        // Orijinal yayın kaynağı korunuyor
+
         window.addEventListener('DOMContentLoaded', () => {
+
             const source = document.createElement('source');
-            source.src = atob(encUrl);
+
+            source.src = streamUrl;
             source.type = "audio/mpeg";
+
             player.appendChild(source);
+
+            monoAudio.src = streamUrl;
+
         });
 
-        function togglePlay() {
-            if (player.paused) {
-                player.play();
-                playIcon.className = "fa-solid fa-pause";
-                statusText.innerText = "Canlı yayın oynatılıyor...";
-                statusText.style.color = "#66ff99";
-            } else {
+        // Ses kanallarını birleştiren sistem
+
+        function setupMonoAudio() {
+
+            if (audioGraphReady) return;
+
+            const AudioContextClass =
+                window.AudioContext ||
+                window.webkitAudioContext;
+
+            if (!AudioContextClass) {
+
+                throw new Error(
+                    'Web Audio API desteklenmiyor.'
+                );
+
+            }
+
+            audioContext = new AudioContextClass();
+
+            sourceNode =
+                audioContext.createMediaElementSource(
+                    monoAudio
+                );
+
+            // Test sayfasında başarılı olan mono sistemi
+
+            monoGain = audioContext.createGain();
+
+            monoGain.channelCount = 1;
+
+            monoGain.channelCountMode = 'explicit';
+
+            monoGain.channelInterpretation = 'speakers';
+
+            monoGain.gain.value = 1;
+
+            // İki kanallı ses çıkışı
+
+            merger =
+                audioContext.createChannelMerger(2);
+
+            // Sağ ve sol kanalları birleştir
+
+            sourceNode.connect(monoGain);
+
+            // Birleştirilen sesi iki kanala gönder
+
+            monoGain.connect(merger, 0, 0);
+
+            monoGain.connect(merger, 0, 1);
+
+            merger.connect(audioContext.destination);
+
+            audioGraphReady = true;
+
+        }
+
+        // Oynatıcı durumları
+
+        function showLoading() {
+
+            playIcon.className =
+                'fa-solid fa-spinner fa-spin';
+
+            ctrlBtn.setAttribute(
+                'aria-label',
+                'Bağlantıyı iptal et'
+            );
+
+            statusText.innerText =
+                'Yayına bağlanılıyor...';
+
+            statusText.style.color =
+                '#ff8552';
+
+        }
+
+        function showPlaying() {
+
+            playIcon.className =
+                'fa-solid fa-pause';
+
+            ctrlBtn.setAttribute(
+                'aria-label',
+                'Radyoyu durdur'
+            );
+
+            statusText.innerText =
+                'Canlı yayın oynatılıyor...';
+
+            statusText.style.color =
+                '#66ff99';
+
+        }
+
+        function showStopped() {
+
+            playIcon.className =
+                'fa-solid fa-play';
+
+            ctrlBtn.setAttribute(
+                'aria-label',
+                'Radyoyu Oynat'
+            );
+
+            statusText.innerText =
+                'Yayın durduruldu.';
+
+            statusText.style.color =
+                '#b3b3b3';
+
+        }
+
+        function showError() {
+
+            playIcon.className =
+                'fa-solid fa-play';
+
+            ctrlBtn.setAttribute(
+                'aria-label',
+                'Radyoyu Oynat'
+            );
+
+            statusText.innerText =
+                'Yayına bağlanılamadı. Tekrar deneyin.';
+
+            statusText.style.color =
+                '#ff7085';
+
+        }
+
+        // Orijinal yayına dönüş sistemi
+
+        async function playOriginal(currentRequest) {
+
+            if (
+                !wantsPlayback ||
+                currentRequest !== requestId
+            ) {
+                return;
+            }
+
+            monoAudio.pause();
+
+            activePlayer = player;
+
+            try {
+
+                if (
+                    player.error ||
+                    player.networkState ===
+                    HTMLMediaElement.NETWORK_NO_SOURCE
+                ) {
+
+                    player.load();
+
+                }
+
+                await player.play();
+
+                if (
+                    !wantsPlayback ||
+                    currentRequest !== requestId
+                ) {
+                    return;
+                }
+
+                showPlaying();
+
+            } catch (error) {
+
+                if (
+                    currentRequest !== requestId ||
+                    !wantsPlayback
+                ) {
+                    return;
+                }
+
+                console.error(
+                    'Orijinal yayın hatası:',
+                    error
+                );
+
+                wantsPlayback = false;
+
+                activePlayer = null;
+
                 player.pause();
-                playIcon.className = "fa-solid fa-play";
-                statusText.innerText = "Yayın durduruldu.";
-                statusText.style.color = "#b3b3b3";
+
+                showError();
+
             }
         }
 
+        // Mono düzeltmeli yayın
+
+        async function playMono(currentRequest) {
+
+            activePlayer = monoAudio;
+
+            try {
+
+                setupMonoAudio();
+
+                monoAudio.load();
+
+                const resumePromise =
+                    audioContext.resume();
+
+                const playPromise =
+                    monoAudio.play();
+
+                await Promise.all([
+                    resumePromise,
+                    playPromise
+                ]);
+
+                if (
+                    !wantsPlayback ||
+                    currentRequest !== requestId ||
+                    activePlayer !== monoAudio
+                ) {
+                    return;
+                }
+
+                showPlaying();
+
+            } catch (error) {
+
+                if (
+                    currentRequest !== requestId ||
+                    !wantsPlayback ||
+                    activePlayer !== monoAudio
+                ) {
+                    return;
+                }
+
+                console.warn(
+                    'Mono ses sistemi kullanılamadı:',
+                    error
+                );
+
+                monoUnavailable = true;
+
+                // Orijinal yayına güvenli dönüş
+
+                await playOriginal(currentRequest);
+
+            }
+        }
+
+        // Ana oynatma butonu
+
+        async function togglePlay() {
+
+            if (wantsPlayback) {
+
+                wantsPlayback = false;
+
+                requestId++;
+
+                activePlayer = null;
+
+                player.pause();
+
+                monoAudio.pause();
+
+                showStopped();
+
+                return;
+
+            }
+
+            wantsPlayback = true;
+
+            const currentRequest = ++requestId;
+
+            showLoading();
+
+            // Öncelik mono düzeltmeli yayın
+
+            if (!monoUnavailable) {
+
+                await playMono(currentRequest);
+
+            } else {
+
+                await playOriginal(currentRequest);
+
+            }
+
+        }
+
+        // Oynatma durumlarını kontrol et
+
+        [player, monoAudio].forEach(audio => {
+
+            audio.addEventListener('playing', () => {
+
+                if (
+                    wantsPlayback &&
+                    activePlayer === audio &&
+                    (
+                        audio !== monoAudio ||
+                        (
+                            audioContext &&
+                            audioContext.state === 'running'
+                        )
+                    )
+                ) {
+
+                    showPlaying();
+
+                }
+
+            });
+
+            audio.addEventListener('waiting', () => {
+
+                if (
+                    wantsPlayback &&
+                    activePlayer === audio
+                ) {
+
+                    showLoading();
+
+                }
+
+            });
+
+            audio.addEventListener('ended', () => {
+
+                if (activePlayer !== audio) return;
+
+                wantsPlayback = false;
+
+                activePlayer = null;
+
+                requestId++;
+
+                showStopped();
+
+            });
+
+            audio.addEventListener('pause', () => {
+
+                if (
+                    !wantsPlayback ||
+                    activePlayer !== audio ||
+                    !audio.paused ||
+                    audio.error
+                ) {
+                    return;
+                }
+
+                wantsPlayback = false;
+
+                activePlayer = null;
+
+                requestId++;
+
+                showStopped();
+
+            });
+
+        });
+
+        // Mono bağlantı hatalarında orijinal yayını dene
+
+        monoAudio.addEventListener('error', () => {
+
+            if (
+                !wantsPlayback ||
+                activePlayer !== monoAudio
+            ) {
+                return;
+            }
+
+            monoUnavailable = true;
+
+            showLoading();
+
+            playOriginal(requestId);
+
+        });
+
+        // Orijinal yayın bağlantı hatası
+
+        player.addEventListener('error', () => {
+
+            if (
+                !wantsPlayback ||
+                activePlayer !== player
+            ) {
+                return;
+            }
+
+            wantsPlayback = false;
+
+            activePlayer = null;
+
+            requestId++;
+
+            player.pause();
+
+            showError();
+
+        });
+
         // Güvenlik Korumaları
-        document.addEventListener('contextmenu', event => event.preventDefault());
+
+        document.addEventListener(
+            'contextmenu',
+            event => event.preventDefault()
+        );
+
         document.onkeydown = function(e) {
-            if (e.keyCode == 123 || 
-                (e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) || 
-                (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0))) {
+            if (
+                e.keyCode == 123 ||
+                (
+                    e.ctrlKey &&
+                    e.shiftKey &&
+                    e.keyCode == 'I'.charCodeAt(0)
+                ) ||
+                (
+                    e.ctrlKey &&
+                    e.keyCode == 'U'.charCodeAt(0)
+                )
+            ) {
                 return false;
             }
         };
